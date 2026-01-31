@@ -6,9 +6,7 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
 });
-/**
- * console.log all requests and responses
- */
+
 api.interceptors.request.use(
   (request) => {
     console.log("Starting Request", request);
@@ -16,7 +14,7 @@ api.interceptors.request.use(
   },
   function (error) {
     console.log("REQUEST ERROR", error);
-  }
+  },
 );
 
 api.interceptors.response.use(
@@ -28,7 +26,7 @@ api.interceptors.response.use(
     error = error.response.data;
     console.log("RESPONSE ERROR", error);
     return Promise.reject(error);
-  }
+  },
 );
 
 export default api;
